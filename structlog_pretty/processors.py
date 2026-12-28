@@ -51,15 +51,20 @@ class NumericRounder(object):
         for key, value in event_dict.items():
             if self.only_fields is not None and key not in self.only_fields:
                 continue
-            if isinstance(value, bool):
-                continue  # don't convert True to 1.0
-
-            try:
-                event_dict[key] = round(value, self.digits)
-            except TypeError:
-                continue
+            if isinstance(value, list):
+                event_dict[key] = [self._round(item) for item in value]
+            else:
+                event_dict[key] = self._round(value)
 
         return event_dict
+
+    def _round(self, value):
+        if isinstance(value, bool):
+            return value  # don't convert True to 1.0
+        try:
+            return round(value, self.digits)
+        except TypeError:
+            return value
 
 
 class JSONPrettifier(object):
