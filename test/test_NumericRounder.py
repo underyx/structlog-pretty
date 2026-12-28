@@ -6,6 +6,8 @@ from structlog_pretty.processors import NumericRounder as uut
 
 
 @pytest.mark.parametrize(['param', 'expected'], [
+    ([], []),
+    ([1.12345, None, True, 'x'], [1.123, None, True, 'x']),
     (0.0, 0.0),
     (1.0, 1.0),
     (1.12345, 1.123),
